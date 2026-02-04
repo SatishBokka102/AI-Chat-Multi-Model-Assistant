@@ -1,0 +1,334 @@
+/* ===================================
+   Responsive Styles - Aurora Theme
+   =================================== */
+
+/* Tablet (< 1024px) */
+@media (max-width: 1024px) {
+    :root {
+        --sidebar-width: 260px;
+    }
+
+    .new-chat-btn .btn-text {
+        display: none;
+    }
+
+    .prompt-suggestions {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+    }
+
+    .prompt-card {
+        padding: var(--space-md);
+    }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 56px;
+    }
+
+    /* Main always takes full width on mobile */
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .main.sidebar-collapsed {
+        grid-template-columns: 1fr;
+    }
+
+    /* Sidebar becomes overlay on mobile */
+    .sidebar {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        z-index: var(--z-sidebar);
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+        width: 280px; /* Keep width on mobile, just hide with transform */
+    }
+
+    /* Chat Header */
+    .chat-header {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .model-selector {
+        min-width: 150px;
+        font-size: var(--font-xs);
+    }
+
+    /* Messages Container */
+    .messages-container {
+        padding: var(--space-md);
+    }
+
+    /* Empty State */
+    .empty-state {
+        padding: var(--space-lg);
+    }
+
+    .empty-state h2 {
+        font-size: var(--font-xl);
+    }
+
+    .prompt-suggestions {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+    }
+
+    /* Input Area */
+    .input-container {
+        padding: var(--space-sm) var(--space-md) var(--space-md);
+    }
+
+    .input-wrapper {
+        border-radius: var(--radius-xl);
+    }
+
+    .input-hint {
+        display: none;
+    }
+
+    /* Modal */
+    .modal {
+        max-width: 100%;
+        margin: var(--space-md);
+        border-radius: var(--radius-xl);
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .modal-footer button {
+        width: 100%;
+    }
+
+    /* Toast */
+    .toast-container {
+        left: var(--space-md);
+        right: var(--space-md);
+        bottom: var(--space-md);
+    }
+
+    .toast {
+        max-width: 100%;
+    }
+}
+
+/* Small Mobile (< 480px) */
+@media (max-width: 480px) {
+    .header {
+        padding: 0 var(--space-md);
+    }
+
+    .logo svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .logo {
+        font-size: var(--font-lg);
+    }
+
+    .header-actions {
+        gap: var(--space-xs);
+    }
+
+    .header-actions .btn-icon {
+        min-width: 36px;
+        height: 36px;
+        padding: var(--space-xs);
+    }
+
+    .message {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+    }
+
+    .message-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .message-content {
+        font-size: var(--font-sm);
+    }
+
+    .prompt-card {
+        padding: var(--space-sm);
+    }
+
+    .prompt-icon {
+        font-size: var(--font-xl);
+    }
+
+    /* Smaller input on mobile */
+    .input-wrapper {
+        padding: var(--space-xs) var(--space-sm);
+    }
+
+    .voice-btn,
+    .send-btn,
+    .stop-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .messages-container {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .empty-state {
+        padding: var(--space-md);
+    }
+
+    .empty-state-content {
+        margin-bottom: var(--space-md);
+    }
+
+    .prompt-suggestions {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-sm);
+    }
+}
+
+/* Dark mode media query for system preference */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        /* Dark is default - Aurora theme */
+    }
+}
+
+/* Light mode when explicitly set */
+[data-theme="light"] .chat-container::before {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.03), rgba(139, 92, 246, 0.02));
+}
+
+[data-theme="light"] .sidebar::before {
+    background: linear-gradient(180deg, rgba(99, 102, 241, 0.05), transparent);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* Disable specific animations */
+    .typing-dots span,
+    .message.streaming .message-content::after,
+    .stop-btn::before,
+    .voice-btn.recording {
+        animation: none !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: var(--text-primary);
+        --glass-border: var(--text-primary);
+    }
+
+    .message {
+        border: 2px solid var(--border-color);
+    }
+
+    .btn-primary,
+    .send-btn {
+        border: 2px solid currentColor;
+    }
+
+    .modal,
+    .toast {
+        border-width: 2px;
+    }
+
+    /* Ensure gradient text is readable */
+    .logo,
+    .modal-header h3,
+    .empty-state h2 {
+        -webkit-text-fill-color: var(--text-primary);
+        background: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .header,
+    .sidebar,
+    .input-container,
+    .modal-overlay,
+    .toast-container,
+    .sidebar-backdrop {
+        display: none !important;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-container::before {
+        display: none;
+    }
+
+    .messages-container {
+        overflow: visible;
+        height: auto;
+    }
+
+    .message {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #ccc;
+        margin-bottom: 1rem;
+    }
+
+    .message.user .message-avatar,
+    .message.assistant .message-avatar {
+        background: #f0f0f0 !important;
+    }
+
+    /* Ensure text is visible when printing */
+    .logo,
+    .modal-header h3,
+    .empty-state h2 {
+        -webkit-text-fill-color: #000;
+        color: #000 !important;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+@media (hover: none) {
+    .message-actions,
+    .message-timestamp {
+        opacity: 1;
+    }
+
+    .copy-btn {
+        opacity: 1;
+    }
+
+    .conversation-actions {
+        opacity: 1;
+    }
+}

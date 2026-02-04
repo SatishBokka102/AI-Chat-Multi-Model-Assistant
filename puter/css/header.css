@@ -1,0 +1,219 @@
+/* ===================================
+   Header Styles - Aurora Theme
+   =================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-lg);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    height: var(--header-height);
+    z-index: var(--z-header);
+    position: relative;
+}
+
+/* Logo - Centered in viewport */
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-heading);
+    font-size: var(--font-xl);
+    font-weight: var(--font-bold);
+    background: var(--gradient-aurora);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo svg {
+    color: var(--primary);
+    -webkit-text-fill-color: initial;
+    flex-shrink: 0;
+}
+
+/* Sidebar Toggle */
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.sidebar-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+
+.sidebar-toggle:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.sidebar-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Header Actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+/* Header Icon Button */
+.header-actions .btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    min-width: 44px;
+    height: 44px;
+}
+
+.header-actions .btn-icon svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.header-actions .btn-icon:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.header-actions .btn-icon:active {
+    transform: scale(0.95);
+}
+
+.btn-icon .btn-text {
+    font-size: var(--font-sm);
+    font-weight: var(--font-medium);
+    white-space: nowrap;
+}
+
+/* New Chat Button - Gradient Style */
+.new-chat-btn {
+    background: var(--gradient-aurora);
+    color: white !important;
+    width: 44px;
+    height: 44px;
+    padding: 0 !important;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.new-chat-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: white;
+}
+
+.new-chat-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.new-chat-btn:hover {
+    background: var(--gradient-aurora);
+    color: white !important;
+    box-shadow: var(--primary-glow);
+    transform: translateY(-1px);
+}
+
+.new-chat-btn:hover::before {
+    opacity: 1;
+}
+
+.new-chat-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Image Mode Button */
+.image-mode-btn {
+    border: 1px solid transparent;
+}
+
+.image-mode-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.image-mode-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--primary);
+}
+
+.image-mode-btn.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--border-accent);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    position: relative;
+}
+
+.theme-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+.theme-toggle .sun-icon {
+    display: none;
+}
+
+.theme-toggle .moon-icon {
+    display: block;
+}
+
+[data-theme="light"] .theme-toggle .sun-icon {
+    display: block;
+}
+
+[data-theme="light"] .theme-toggle .moon-icon {
+    display: none;
+}
+
+/* Auto theme indicator */
+.theme-toggle.theme-auto::after {
+    content: 'A';
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--primary);
+    border-radius: var(--radius-full);
+    font-size: 9px;
+    font-weight: var(--font-bold);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

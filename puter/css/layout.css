@@ -1,0 +1,141 @@
+/* ===================================
+   App Layout - Aurora Theme
+   =================================== */
+
+.app {
+    display: grid;
+    grid-template-rows: var(--header-height) 1fr;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    position: relative;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+    overflow: hidden;
+    position: relative;
+    transition: grid-template-columns var(--transition-base);
+}
+
+/* Sidebar collapsed - use class on main for better control */
+.main.sidebar-collapsed {
+    grid-template-columns: 0 1fr;
+}
+
+/* Chat Container Layout */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    position: relative;
+    min-width: 0; /* Prevent overflow */
+}
+
+/* Subtle gradient overlay on chat area */
+.chat-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: var(--gradient-subtle);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Messages Container takes available space */
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+    position: relative;
+    z-index: 1;
+}
+
+/* Custom scrollbar for messages */
+.messages-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: var(--radius-full);
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Input Container fixed at bottom */
+.input-container {
+    flex-shrink: 0;
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+    background: linear-gradient(to top, var(--bg-primary) 80%, transparent);
+    border-top: 1px solid var(--border-light);
+    position: relative;
+    z-index: 2;
+}
+
+/* Sidebar base styles */
+.sidebar {
+    width: var(--sidebar-width);
+    transition: transform var(--transition-base), width var(--transition-base);
+    overflow: hidden;
+}
+
+/* Sidebar collapsed state */
+.sidebar.collapsed {
+    width: 0;
+    transform: translateX(-100%);
+}
+
+/* Sidebar open state (for mobile) */
+.sidebar.open {
+    transform: translateX(0);
+    width: var(--sidebar-width);
+}
+
+/* Sidebar backdrop for mobile */
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    top: var(--header-height);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: calc(var(--z-sidebar) - 1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+}
+
+.sidebar-backdrop.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Ensure content doesn't overlap header */
+.header {
+    position: relative;
+    z-index: var(--z-header);
+}
+
+/* Chat content centering */
+.messages {
+    max-width: var(--max-chat-width);
+    width: 100%;
+    margin: 0 auto;
+}
